@@ -29,17 +29,11 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
-local ts_highlight_fts = { "helm", "terraform", "hcl", "yaml" }
+local ts_highlight_fts = { "helm", "terraform", "hcl", "yaml", "gomod", "gosum" }
 
 vim.api.nvim_create_autocmd("FileType", {
   pattern = ts_highlight_fts,
   callback = function(ev)
     pcall(vim.treesitter.start, ev.buf)
-  end,
-})
-
-vim.api.nvim_create_autocmd("CursorHold", {
-  callback = function()
-    vim.diagnostic.open_float(nil, { focus = false })
   end,
 })

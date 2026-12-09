@@ -8,6 +8,16 @@ return {
       },
     },
   },
+  {
+    "rachartier/tiny-inline-diagnostic.nvim",
+    event = "VeryLazy",
+    priority = 1000,
+    opts = {
+      options = {
+        severity = { vim.diagnostic.severity.ERROR, vim.diagnostic.severity.WARN },
+      },
+    },
+  },
   { "ThePrimeagen/vim-be-good" },
   {
     "folke/snacks.nvim",
