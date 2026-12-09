@@ -3,12 +3,24 @@
 !/README.md
 !/.zshrc
 !/dotfiles-sync.sh
+!/install.sh
+!/Brewfile
 !/starship.toml
 !/aerospace/
 !/ghostty/
 !/nvim/
 !/tmux/
-!.nvim.png
-!.welcome.png
+!/nvim.png
+!/welcome.png
+
+# COSMIC (Linux): only keybinds and window rules are shared
+!/cosmic/
+/cosmic/*
+!/cosmic/com.system76.CosmicSettings.Shortcuts/
+!/cosmic/com.system76.CosmicSettings.WindowRules/
+
+# per-machine overrides (untracked)
+ghostty/local.ghostty
+
 tmux/plugins/
 .DS_Store

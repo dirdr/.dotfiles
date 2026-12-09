@@ -1,9 +1,12 @@
-if [ -z "$TMUX" ]
+# never repeat PATH entries (zsh keeps the first occurrence)
+typeset -U path PATH
+
+if [ -z "$TMUX" ] && command -v tmux >/dev/null
 then
     tmux attach -t TMUX || tmux new -s TMUX
 fi
 
-fastfetch
+command -v fastfetch >/dev/null && fastfetch
 
 # If you come from bash you might have to change your $PATH.
 # export PATH=$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH
@@ -114,14 +117,21 @@ source $ZSH/oh-my-zsh.sh
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 # # ~/.zshrc
 
-eval "$(starship init zsh)"
+command -v starship >/dev/null && eval "$(starship init zsh)"
 
 alias vim="nvim"
 alias rm="rm -iv"
-alias bup="brew update && brew upgrade && brew cleanup"
 alias oc="opencode"
-alias as="aerospace"
 alias k="kubectl"
+
+if [[ "$OSTYPE" == darwin* ]]; then
+  alias bup="brew update && brew upgrade && brew cleanup"
+  command -v aerospace >/dev/null && alias as="aerospace"
+else
+  alias bup="sudo apt update && sudo apt upgrade && sudo apt autoremove"
+  # Debian/Ubuntu ship fd as "fdfind"
+  command -v fd >/dev/null || { command -v fdfind >/dev/null && alias fd="fdfind"; }
+fi
 
 if [[ "$HOME" == *numspot* ]]; then
   export GOPRIVATE=gitlab.tooling.cloudgouv-eu-west-1.numspot.internal
@@ -135,7 +145,11 @@ command -v zoxide >/dev/null && eval "$(zoxide init zsh)"
 
 gpg_tty=$(tty 2>/dev/null) && export GPG_TTY="$gpg_tty"
 
-export PNPM_HOME="$HOME/Library/pnpm"
+if [[ "$OSTYPE" == darwin* ]]; then
+  export PNPM_HOME="$HOME/Library/pnpm"
+else
+  export PNPM_HOME="$HOME/.local/share/pnpm"
+fi
 case ":$PATH:" in
   *":$PNPM_HOME/bin:"*) ;;
   *) export PATH="$PNPM_HOME/bin:$PNPM_HOME:$PATH" ;;
@@ -144,7 +158,9 @@ esac
 export PATH="$HOME/.local/bin:$HOME/go/bin:$PATH"
 
 for f in /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh \
-         /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh; do
+         /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh \
+         /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh \
+         /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh; do
   [[ -r "$f" ]] && source "$f"
 done
 
