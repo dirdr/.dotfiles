@@ -165,12 +165,6 @@ for f in /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh \
 done
 
 alias dotfiles-sync="~/.config/dotfiles-sync.sh"
-<<<<<<< Updated upstream
-
-[[ -r "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
-=======
-export PATH=/opt/homebrew/opt/openjdk@21/bin:$PATH
-
 # tenant tunnel (local kubectl/k9s access to Kamaji tenant clusters)
 export PATH="$HOME/bin:$PATH"
 alias tt='tenant-tunnel.sh'
@@ -179,4 +173,5 @@ export EDITOR='nvim'
 export VISUAL='nvim'
 
 dry=(--dry-run=client -o yaml)
->>>>>>> Stashed changes
+
+[[ -r "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
