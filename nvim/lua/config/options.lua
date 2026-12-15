@@ -6,3 +6,4 @@ vim.g.snacks_animate = false
 vim.opt.scrolloff = 2
 vim.opt.colorcolumn = "80"
 vim.opt.foldenable = false
+vim.opt.mouse = ""

@@ -5,20 +5,19 @@ return {
     config = function()
       -- opening workspace with keymap open the folder inside workspace
       -- selecting one create a new tmux session based on this folder
-      -- only workspaces whose folder exists on this machine are registered
-      local workspaces = vim.tbl_filter(function(ws)
-        return vim.fn.isdirectory(vim.fn.expand(ws.path)) == 1
-      end, {
-        { name = "NUMSPOT", path = "~/dev/sources_numspot/", keymap = { "<leader>tpn" } },
-        { name = "PERS", path = "~/dev/sources_pers", keymap = { "<leader>tpp" } },
-      })
-      if #workspaces == 0 then
-        return -- e.g. a machine without these folders
-      end
-      require("workspace").setup({ workspaces = workspaces })
       local workspace = require("workspace")
-      -- set keymap to see current tmux session for the workspace
+      -- tmux session picker works without any workspace
       vim.keymap.set("n", "<leader>ts", workspace.tmux_sessions)
+      -- workspaces differ per machine: they live in the untracked lua/config/local.lua
+      --   return { workspaces = { { name = "DEV", path = "~/dev", keymap = { "<leader>tpd" } } } }
+      local local_file = vim.fn.stdpath("config") .. "/lua/config/local.lua"
+      if not vim.uv.fs_stat(local_file) then
+        return
+      end
+      local workspaces = require("config.local").workspaces or {}
+      if #workspaces > 0 then
+        workspace.setup({ workspaces = workspaces })
+      end
     end,
   },
   {

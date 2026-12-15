@@ -21,6 +21,7 @@
 
 # per-machine overrides (untracked)
 ghostty/local.ghostty
+nvim/lua/config/local.lua
 
 tmux/plugins/
 .DS_Store
