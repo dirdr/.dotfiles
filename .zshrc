@@ -121,7 +121,6 @@ command -v starship >/dev/null && eval "$(starship init zsh)"
 
 alias vim="nvim"
 alias rm="rm -iv"
-alias oc="opencode"
 alias k="kubectl"
 
 if [[ "$OSTYPE" == darwin* ]]; then
@@ -135,7 +134,6 @@ fi
 
 if [[ "$HOME" == *numspot* ]]; then
   export GOPRIVATE=gitlab.tooling.cloudgouv-eu-west-1.numspot.internal
-  export NODE_TLS_REJECT_UNAUTHORIZED=0
 fi
 
 command -v kubectl >/dev/null && source <(kubectl completion zsh)
@@ -175,3 +173,11 @@ export VISUAL='nvim'
 dry=(--dry-run=client -o yaml)
 
 [[ -r "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
+
+# Added by tmux-git-autofetch: fetches a repo when you cd into it.
+if [ -x ~/.config/tmux/plugins/tmux-git-autofetch/git-autofetch.tmux ]; then
+  autoload -Uz add-zsh-hook
+  tmux-git-autofetch() { (~/.config/tmux/plugins/tmux-git-autofetch/git-autofetch.tmux --current &) }
+  add-zsh-hook chpwd tmux-git-autofetch
+fi
+    
