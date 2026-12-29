@@ -1,6 +1,5 @@
-# macOS packages, installed by install.sh (brew bundle).
-# Neovim is NOT here: install.sh installs the official release into ~/.local/opt.
-# Opt-in extras (AeroSpace, Skim) are handled by install.sh flags.
+# macOS packages: brew bundle --file ~/.config/Brewfile
+# Not included: Neovim, AeroSpace, Skim.
 
 brew "tmux"
 brew "git"
@@ -9,6 +8,7 @@ brew "zoxide"
 brew "fzf"
 brew "fd"
 brew "ripgrep"
+brew "jq"
 brew "lazygit"
 brew "fastfetch"
 brew "node"

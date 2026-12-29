@@ -18,10 +18,11 @@ My lovely dotfiles, shared between two machines:
 | `.zshrc`        | zsh + Oh My Zsh, linked to `~/.zshrc`  | macOS + Linux      |
 | `aerospace/`    | AeroSpace tiling window manager        | macOS only, opt-in |
 | `cosmic/`       | COSMIC keybinds + window rules only    | Linux only         |
-| `install.sh`    | bootstrap script (detects the OS)      | macOS + Linux      |
-| `Brewfile`      | Homebrew packages used by `install.sh` | macOS only         |
+| `Brewfile`      | Homebrew packages (`brew bundle`)      | macOS only         |
 
 ## Per-machine overrides (untracked)
 
 - `~/.zshrc.local`: shell settings for this machine only
 - `~/.config/ghostty/local.ghostty`: e.g. `font-size = 13`
+- `~/.config/tmux/local.conf`: tmux settings for this machine only
+- `~/.config/nvim/lua/config/local.lua`: workspaces for the tmux session picker
