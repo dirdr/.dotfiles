@@ -32,7 +32,7 @@ My lovely dotfiles, shared between two machines:
 
 ## Coding agents
 
-Link the shared files (safe to rerun; never overwrites a real file):
+Link the shared files
 
 ```sh
 ~/.config/link.sh
