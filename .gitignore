@@ -3,6 +3,7 @@
 !/README.md
 !/.zshrc
 !/dotfiles-sync.sh
+!/link.sh
 !/Brewfile
 !/starship.toml
 !/aerospace/

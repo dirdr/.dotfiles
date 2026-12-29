@@ -32,15 +32,10 @@ My lovely dotfiles, shared between two machines:
 
 ## Coding agents
 
-Link the shared files:
+Link the shared files (safe to rerun; never overwrites a real file):
 
 ```sh
-mkdir -p ~/.claude ~/.codex ~/.agents
-ln -s ~/.config/claude/settings.json ~/.claude/settings.json
-ln -s ~/.config/codex/hooks.json ~/.codex/hooks.json
-ln -s ~/.config/agents/AGENTS.md ~/.agents/AGENTS.md
-ln -s ~/.agents/AGENTS.md ~/.claude/CLAUDE.md
-ln -s ~/.agents/AGENTS.md ~/.codex/AGENTS.md
+~/.config/link.sh
 ```
 
 `~/.codex/config.toml` stays untracked. Add the bell settings to its `[tui]` table, then trust the hooks with `/hooks`:
