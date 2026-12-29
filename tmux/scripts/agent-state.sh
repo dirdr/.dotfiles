@@ -11,7 +11,8 @@ case "${1:-}" in
 esac
 
 event=$2
-dir=${3%/}
+target=${3%/}
+agent=${4:-opencode}
 
 case "$event" in
   permission | question | error) state=$event ;;
@@ -21,12 +22,17 @@ case "$event" in
   *) exit 0 ;;
 esac
 
-# The OpenCode 2 server runs this command, and its $TMUX_PANE belongs to
-# whichever pane first started the server, so the pane is found by directory.
-tmux list-panes -a -F '#{window_id}	#{window_active}	#{session_attached}	#{pane_current_command}	#{pane_current_path}' |
-  while IFS=$'\t' read -r window active attached cmd path; do
-    [ "$cmd" = opencode ] || continue
-    [ "$path" = "$dir" ] || continue
+# The target is a pane id or a directory. OpenCode and Codex can run hooks from
+# a shared server whose $TMUX_PANE belongs to another pane, so they pass a
+# directory.
+tmux list-panes -a -F '#{pane_id}	#{window_id}	#{window_active}	#{session_attached}	#{pane_current_command}	#{pane_current_path}' |
+  while IFS=$'\t' read -r pane window active attached cmd path; do
+    if [[ $target == %* ]]; then
+      [ "$pane" = "$target" ] || continue
+    else
+      [ "$cmd" = "$agent" ] || continue
+      [ "$path" = "$target" ] || continue
+    fi
     if [ -z "$state" ]; then
       tmux set-option -wu -t "$window" @agent_state
     elif [ "$active" = 1 ] && [ "$attached" -gt 0 ]; then
