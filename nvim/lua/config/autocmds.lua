@@ -19,6 +19,9 @@ vim.api.nvim_create_autocmd("LspAttach", {
   end,
 })
 
+-- Neovim enables LSP color swatches by default: keep color codes as plain text
+vim.lsp.document_color.enable(false)
+
 vim.api.nvim_create_autocmd("FileType", {
   pattern = "go",
   callback = function()
