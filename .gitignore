@@ -9,6 +9,15 @@
 !/ghostty/
 !/nvim/
 !/tmux/
+!/claude/
+/claude/*
+!/claude/settings.json
+!/codex/
+/codex/*
+!/codex/hooks.json
+!/agents/
+/agents/*
+!/agents/AGENTS.md
 !/nvim.png
 !/welcome.png
 

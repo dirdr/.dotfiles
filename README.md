@@ -18,6 +18,9 @@ My lovely dotfiles, shared between two machines:
 | `.zshrc`        | zsh + Oh My Zsh, linked to `~/.zshrc`  | macOS + Linux      |
 | `aerospace/`    | AeroSpace tiling window manager        | macOS only, opt-in |
 | `cosmic/`       | COSMIC keybinds + window rules only    | Linux only         |
+| `claude/`       | Claude Code settings and hooks         | macOS + Linux      |
+| `codex/`        | Codex hooks                            | macOS + Linux      |
+| `agents/`       | shared instructions for coding agents  | macOS + Linux      |
 | `Brewfile`      | Homebrew packages (`brew bundle`)      | macOS only         |
 
 ## Per-machine overrides (untracked)
@@ -26,3 +29,25 @@ My lovely dotfiles, shared between two machines:
 - `~/.config/ghostty/local.ghostty`: e.g. `font-size = 13`
 - `~/.config/tmux/local.conf`: tmux settings for this machine only
 - `~/.config/nvim/lua/config/local.lua`: workspaces for the tmux session picker
+
+## Coding agents
+
+Link the shared files:
+
+```sh
+mkdir -p ~/.claude ~/.codex ~/.agents
+ln -s ~/.config/claude/settings.json ~/.claude/settings.json
+ln -s ~/.config/codex/hooks.json ~/.codex/hooks.json
+ln -s ~/.config/agents/AGENTS.md ~/.agents/AGENTS.md
+ln -s ~/.agents/AGENTS.md ~/.claude/CLAUDE.md
+ln -s ~/.agents/AGENTS.md ~/.codex/AGENTS.md
+```
+
+`~/.codex/config.toml` stays untracked. Add the bell settings to its `[tui]` table, then trust the hooks with `/hooks`:
+
+```toml
+[tui]
+notifications = true
+notification_method = "bel"
+notification_condition = "always"
+```
