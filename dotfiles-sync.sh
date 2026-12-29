@@ -10,7 +10,7 @@ fi
 
 git add -A
 if ! git diff --cached --quiet; then
-  git commit -q -m "chore(sync): $(date '+%Y-%m-%d %H:%M') @ $(hostname -s)"
+  git commit -q -m "chore(sync): $(date '+%Y-%m-%d %H:%M') @ $(uname -s | sed 's/Darwin/macos/;s/Linux/linux/')"
   echo "committed local changes"
 fi
 
