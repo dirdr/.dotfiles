@@ -26,12 +26,12 @@ focus-follows-mouse.enabled = false
 
 key-mapping.preset = 'qwerty'
 
-gaps.inner.horizontal = 0
-gaps.inner.vertical =   0
-gaps.outer.left =       0
-gaps.outer.bottom =     0
-gaps.outer.top =        0
-gaps.outer.right =      0
+gaps.inner.horizontal = 8
+gaps.inner.vertical = 8
+gaps.outer.left = 8
+gaps.outer.bottom = 8
+gaps.outer.top = 0
+gaps.outer.right = 8
 
 [workspace-to-monitor-force-assignment]
     6 = 'secondary'

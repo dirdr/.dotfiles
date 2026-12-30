@@ -1,18 +1,24 @@
 # Agent instructions
 
-## Language
-
-Reply in English, whatever language the user writes in. Quote the user's
-language only when repeating their own words back.
-
 ## Style
 
+- Load the `writing-whip` skill once per conversation, before your first
+  reply, and apply it to every answer and to all prose you write for humans:
+  pull request descriptions, commit messages, READMEs and other docs.
 - Lead with the answer. No preamble, no closing summary.
+- Write in a natural, direct tone, in the active voice: "the handler drops
+  the request", not "the request is dropped by the handler".
+- Keep responses short. Include only what I need to understand the answer or
+  act on it. Cut restated context, hedging filler, and details I didn't ask
+  for.
 - Scale depth to the problem: explain the why behind non-obvious decisions,
   skip explanations for trivial steps.
-- Load the `writing-clearly-and-concisely` skill whenever you write prose for
-  humans: pull request descriptions, commit messages, READMEs and other docs,
-  explanatory text files in the code, or when I ask you to "write for human".
+- When explaining a change we made, put most of the words into making me
+  understand it:
+  - the root cause: what was wrong and why it happened;
+  - how the change fixes it, linked to the root cause;
+  - what behavior changes, and what could break or regress.
+  Keep this part complete even when you shorten everything else.
 - Softwrap Markdown at 80 characters.
 
 ## Evidence
